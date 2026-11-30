@@ -114,6 +114,101 @@
       \verb 10.6028/NIST.AI.600-1
       \endverb
     \endentry
+    \entry{slattery2024}{online}{}{}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=a20c57e3b2c639f6a72ea2364be55e06}{%
+           family={Slattery},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a88d9a22ef17c864b331734cec5bdfc3}{%
+           family={Saeri},
+           familyi={S\bibinitperiod},
+           given={Alexander\bibnamedelima K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8abaf2e1d787dd9e84a992f9529014cf}{%
+           family={Grundy},
+           familyi={G\bibinitperiod},
+           given={Emily\bibnamedelimb A.\bibnamedelimi C.},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=310c81fb1cbdaa44ba3cda57df5f7d65}{%
+           family={Graham},
+           familyi={G\bibinitperiod},
+           given={Jess},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f06813fed7cb039ff2d9238c3b274b8c}{%
+           family={Noetel},
+           familyi={N\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1614e6eeda089fbef504960f829a4e62}{%
+           family={Uuk},
+           familyi={U\bibinitperiod},
+           given={Risto},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c5deb738a03e2df74c109fc94474a981}{%
+           family={Dao},
+           familyi={D\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=126a7e3e8af5a598f59742f9ab83e71a}{%
+           family={Pour},
+           familyi={P\bibinitperiod},
+           given={Soroush},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=31a3ebcfa3711e610ed4f8054ab7a5da}{%
+           family={Casper},
+           familyi={C\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=554b83a3dec918a52dc1a31f9ef8e67f}{%
+           family={Thompson},
+           familyi={T\bibinitperiod},
+           given={Neil},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d177245c4847c2206a83094d29152308}
+      \strng{fullhash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{fullhashraw}{dced07bf356692a1dcbe710f2df73764}
+      \strng{bibnamehash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authorbibnamehash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authornamehash}{d177245c4847c2206a83094d29152308}
+      \strng{authorfullhash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authorfullhashraw}{dced07bf356692a1dcbe710f2df73764}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks from Artificial Intelligence}
+      \field{urlday}{30}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2408.12622
+      \endverb
+      \verb{urlraw}
+      \verb https://airisk.mit.edu/
+      \endverb
+      \verb{url}
+      \verb https://airisk.mit.edu/
+      \endverb
+    \endentry
   \enddatalist
   \datalist[entry]{nyt/global//global/global/global}
     \entry{ley8968}{misc}{}{}
@@ -209,6 +304,101 @@
       \field{year}{2024}
       \verb{doi}
       \verb 10.6028/NIST.AI.600-1
+      \endverb
+    \endentry
+    \entry{slattery2024}{online}{}{}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=a20c57e3b2c639f6a72ea2364be55e06}{%
+           family={Slattery},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a88d9a22ef17c864b331734cec5bdfc3}{%
+           family={Saeri},
+           familyi={S\bibinitperiod},
+           given={Alexander\bibnamedelima K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8abaf2e1d787dd9e84a992f9529014cf}{%
+           family={Grundy},
+           familyi={G\bibinitperiod},
+           given={Emily\bibnamedelimb A.\bibnamedelimi C.},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=310c81fb1cbdaa44ba3cda57df5f7d65}{%
+           family={Graham},
+           familyi={G\bibinitperiod},
+           given={Jess},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f06813fed7cb039ff2d9238c3b274b8c}{%
+           family={Noetel},
+           familyi={N\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1614e6eeda089fbef504960f829a4e62}{%
+           family={Uuk},
+           familyi={U\bibinitperiod},
+           given={Risto},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c5deb738a03e2df74c109fc94474a981}{%
+           family={Dao},
+           familyi={D\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=126a7e3e8af5a598f59742f9ab83e71a}{%
+           family={Pour},
+           familyi={P\bibinitperiod},
+           given={Soroush},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=31a3ebcfa3711e610ed4f8054ab7a5da}{%
+           family={Casper},
+           familyi={C\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=554b83a3dec918a52dc1a31f9ef8e67f}{%
+           family={Thompson},
+           familyi={T\bibinitperiod},
+           given={Neil},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d177245c4847c2206a83094d29152308}
+      \strng{fullhash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{fullhashraw}{dced07bf356692a1dcbe710f2df73764}
+      \strng{bibnamehash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authorbibnamehash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authornamehash}{d177245c4847c2206a83094d29152308}
+      \strng{authorfullhash}{dced07bf356692a1dcbe710f2df73764}
+      \strng{authorfullhashraw}{dced07bf356692a1dcbe710f2df73764}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks from Artificial Intelligence}
+      \field{urlday}{30}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2408.12622
+      \endverb
+      \verb{urlraw}
+      \verb https://airisk.mit.edu/
+      \endverb
+      \verb{url}
+      \verb https://airisk.mit.edu/
       \endverb
     \endentry
   \enddatalist

@@ -12,6 +12,7 @@
 \usepackage{csquotes}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage[section]{placeins}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
@@ -64,9 +65,8 @@ el equipo legal lo revise y lo firme (figura~\ref{fig:flujo}).
 \textbf{Quién la usa.} El inversionista la lee; el equipo legal la revisa y
 el equipo de inversión la usa para conversar con el cliente.
 
-\textbf{Valor esperado.} Según mi estimación, que no he medido, cada análisis
-toma unas dos horas y la revisión de un borrador bien hecho tomaría unos 30
-minutos. Esto importa porque entre la publicación del edicto y el remate
+\textbf{Valor esperado.} Hoy cada análisis toma entre una y dos horas.
+Calculo que revisar un borrador bien hecho tomaría unos 5 minutos. Esto importa porque entre la publicación del edicto y el remate
 hay poco tiempo: responder el mismo día puede decidir si el cliente llega
 preparado o no llega. Con el mismo equipo podríamos atender más
 inversionistas.
@@ -112,9 +112,12 @@ Elaboración propia.}
 % === 2. Evaluación de riesgos ================================================
 \section{Evaluación de riesgos}
 
-Ordené los riesgos según lo que puede pasarle al inversionista y a Subaxa
-(figura~\ref{fig:riesgos}), siguiendo la lógica del marco del NIST para IA
-generativa \parencite{nist2024genai}.
+Para no dejar riesgos por fuera, revisé el caso contra el repositorio de
+riesgos de IA del MIT, que clasifica más de 1.600 riesgos en 7 dominios y
+24 subdominios \parencite{slattery2024}. El cuadro~\ref{tab:mit} muestra dónde
+cae cada uno. El repositorio no ordena por impacto ni por probabilidad, así
+que la prioridad es mía (figura~\ref{fig:riesgos}), siguiendo la lógica del
+marco del NIST para IA generativa \parencite{nist2024genai}.
 
 \begin{itemize}[leftmargin=1cm,itemsep=0.35em]
 \item[\textbf{R1}]\textbf{Un error legal en la ficha.} Un gravamen que la IA no vio,
@@ -122,7 +125,8 @@ una base mal copiada o un dato inventado. Es el más grave porque el
 inversionista pone dinero y en un remate no hay vuelta atrás.
 \item[\textbf{R2}]\textbf{Que la ficha se lea como una opinión legal.} Un texto bien
 escrito genera confianza. Si el cliente decide solo con la ficha, la
-responsabilidad cae sobre Subaxa.
+responsabilidad cae sobre Subaxa. Al abogado le puede pasar lo mismo: si el
+borrador casi siempre está bien, con el tiempo revisa con menos cuidado.
 \item[\textbf{R3}]\textbf{Datos personales.} Los edictos traen nombres y cédulas de
 demandados. Enviarlos a un proveedor de modelos o dejarlos en la ficha
 choca con la Ley 8968 \parencite{ley8968}.
@@ -132,6 +136,26 @@ corregido después de generar la ficha.
 comparar, por ejemplo en zonas rurales, el análisis es más débil, y eso no
 siempre se nota.
 \end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Los cinco riesgos en la taxonomía del repositorio del MIT. Los
+  cinco son no intencionales y ocurren después del despliegue, salvo R3, que
+  nace en el diseño del flujo.}
+  \label{tab:mit}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    \textbf{Riesgo} & \textbf{Subdominio del MIT} & \textbf{Quién lo causa} \\
+    \midrule
+    R1 & 3.1 Información falsa o engañosa y 7.3 Falta de capacidad o robustez & IA \\
+    R2 & 5.1 Dependencia excesiva y uso inseguro & Humano \\
+    R3 & 2.1 Compromiso de la privacidad & Humano \\
+    R4 & 3.1 Información falsa o engañosa & Otro (cambia la fuente) \\
+    R5 & 1.3 Desempeño desigual entre grupos & IA \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \begin{figure}[ht]
 \centering
@@ -161,7 +185,9 @@ Elaboración propia.}
 \end{figure}
 
 R1 y R2 se refuerzan: el error solo hace daño si alguien confía en él sin
-revisarlo. Por eso los controles más importantes apuntan a esos dos.
+revisarlo. Por eso los controles más importantes apuntan a esos dos. Los
+dominios de actores maliciosos (4) y socioeconómicos (6) pesan poco aquí,
+salvo la falla de gobernanza (6.5), que atiendo en la sección~\ref{sec:decision}.
 
 % === 3. Evaluación de la IA responsable ======================================
 \section{Evaluación de la IA responsable}
@@ -226,7 +252,7 @@ y los mecanismos son estos:
 \textbf{Riesgo} & \textbf{Control} & \textbf{Responsable} \\
 \midrule
 R1 & Cada dato cita el edicto o el asiento registral (C2). Lo que no tenga fuente queda \enquote{sin verificar}. El abogado revisa contra una lista fija. & Equipo legal \\
-R2 & La ficha dice que se hizo con IA, quién la revisó y que no sustituye la asesoría legal (C3). & Jefe legal \\
+R2 & La ficha dice que se hizo con IA, quién la revisó y que no sustituye la asesoría legal (C3). Cada mes, otro abogado vuelve a revisar una muestra de fichas firmadas. & Jefe legal \\
 R3 & Anonimizar nombres y cédulas antes del modelo (C1); contrato sin entrenamiento con nuestros datos. & CTO \\
 R4 & Volver a consultar el Boletín 24 horas antes del remate y avisar si algo cambió. & Equipo de inversión \\
 R5 & Indicar cuando hay pocos datos para comparar en la zona. & Equipo de datos \\
@@ -253,6 +279,7 @@ Todos & Registro de errores y reclamos (C4) y revisión mensual de indicadores. 
     Solo modelos y proveedores aprobados por el CTO.
       & Errores críticos por cada 100 fichas.\par
     Diferencias entre borrador y versión firmada.\par
+    Errores que se le escapan al revisor.\par
     Reclamos de clientes. \\
     \bottomrule
   \end{tabularx}
@@ -264,6 +291,7 @@ abogado los corrija, porque son la medida real de la fiabilidad del modelo.
 
 % === 5. Recomendación de decisión ============================================
 \section{Recomendación de decisión}
+\label{sec:decision}
 
 Recomiendo \textbf{una prueba piloto con condiciones definidas}
 (figura~\ref{fig:piloto}). Seguir adelante sin más sería apresurado: no
@@ -297,7 +325,7 @@ propuesta mía. Elaboración propia.}
 \end{figure}
 
 \textbf{Condiciones para escalar en julio de 2027.} Cero errores críticos
-en las últimas 50 fichas firmadas; revisión promedio de 45 minutos o menos;
+en las últimas 50 fichas firmadas; revisión promedio de 15 minutos o menos;
 ningún dato personal enviado al modelo; y todos los participantes saben que
 la ficha se hizo con IA. Si una no se cumple, se ajusta o se detiene.
 
@@ -306,7 +334,8 @@ corrige; un ahorro menor que el estimado, porque la revisión es obligatoria;
 y depender de un proveedor externo de modelos.
 
 \textbf{Por qué esta decisión.} Subaxa es una empresa pequeña. Usa IA, pero
-no tiene un comité ni un proceso formal de gobernanza. Para ese nivel de
+no tiene un comité ni un proceso formal de gobernanza, justo lo que el
+repositorio del MIT llama falla de gobernanza. Para ese nivel de
 madurez, el piloto es la forma de aprender sin poner en riesgo el dinero de
 nadie. La revisión humana no es un trámite: es el control que permite
 probar.
