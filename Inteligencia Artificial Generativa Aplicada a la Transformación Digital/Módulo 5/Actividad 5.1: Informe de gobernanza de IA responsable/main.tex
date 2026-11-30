@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{fontspec}
+\setmainfont{Source Serif Pro}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+
+\geometry{margin=2.5cm}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlist{nosep}
+\addbibresource{referencias.bib}
+\AtBeginBibliography{\sloppy}
+
+% Colores de las figuras: tonos suaves.
+\colorlet{acento}{red!55!black}
+\colorlet{gris}{black!55}
+\colorlet{rAlto}{red!70!black}
+\colorlet{rMedio}{orange!90!black}
+\colorlet{rBajo}{green!45!black}
+
+\title{\textbf{¿Dejamos que la IA escriba la ficha legal de un remate?}\\
+\large Informe de gobernanza de IA responsable para un caso hipotético en
+Subaxa}
+\author{Carlos Luis Rojas Aragonés\\
+Inteligencia Artificial Generativa Aplicada a la Transformación Digital}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Recomendación.} Prueba piloto con condiciones: seis meses, primero en
+modo sombra y luego con un grupo pequeño de inversionistas. Ninguna ficha
+llega a un inversionista sin la firma de un abogado de Subaxa.
+
+% === 1. Resumen del caso de uso ==============================================
+\section{Resumen del caso de uso}
+
+Subaxa ayuda a inversionistas a comprar propiedades en remates judiciales en
+Costa Rica. Tenemos un mapa de oportunidades, análisis con IA y un equipo
+legal y de inversión que acompaña al cliente hasta el remate. El caso es
+hipotético.
+
+Cuando un inversionista ya seleccionó una propiedad, hoy el equipo legal
+arma a mano su análisis: lee el edicto del Boletín Judicial, pide el estudio
+registral al Registro Nacional y revisa gravámenes, base, plazos y riesgos.
+La propuesta es que la IA generativa escriba un borrador de esa ficha y que
+el equipo legal lo revise y lo firme (figura~\ref{fig:flujo}).
+
+\textbf{Quién la usa.} El inversionista la lee; el equipo legal la revisa y
+el equipo de inversión la usa para conversar con el cliente.
+
+\textbf{Valor esperado.} Según mi estimación, que no he medido, cada análisis
+toma unas dos horas y la revisión de un borrador bien hecho tomaría unos 30
+minutos. Esto importa porque entre la publicación del edicto y el remate
+hay poco tiempo: responder el mismo día puede decidir si el cliente llega
+preparado o no llega. Con el mismo equipo podríamos atender más
+inversionistas.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw,fill=#1,rounded corners,
+    text width=2.45cm,minimum height=1.35cm,align=center,font=\footnotesize},
+  caja/.default=blue!6,
+  flecha/.style={-{Stealth[length=2.2mm]},thick},
+  control/.style={circle,fill=acento,text=white,font=\scriptsize\bfseries,
+    inner sep=1.2pt,minimum size=4.6mm}]
+  \node[caja] (sel) {\textbf{Inversionista}\\selecciona una\\propiedad};
+  \node[caja,right=0.55cm of sel,yshift=0.85cm] (bol) {\textbf{Boletín Judicial}\\edicto del remate};
+  \node[caja,right=0.55cm of sel,yshift=-0.85cm] (reg) {\textbf{Registro Nacional}\\estudio registral};
+  \node[caja=orange!9,right=0.55cm of bol,yshift=-0.85cm] (ia) {\textbf{IA generativa}\\extrae datos y\\redacta el borrador};
+  \node[caja=red!7,right=0.55cm of ia] (leg) {\textbf{Equipo legal}\\verifica, corrige\\y firma};
+  \node[caja=green!9,right=0.55cm of leg] (inv) {\textbf{Ficha firmada}\\al inversionista};
+  \draw[flecha] (sel.east) -- ++(0.25,0) |- (bol.west);
+  \draw[flecha] (sel.east) -- ++(0.25,0) |- (reg.west);
+  \draw[flecha] (bol.east) -- ++(0.25,0) |- (ia.west);
+  \draw[flecha] (reg.east) -- ++(0.25,0) |- (ia.west);
+  \draw[flecha] (ia) -- (leg);
+  \draw[flecha] (leg) -- (inv);
+  \node[control] at ($(bol.east)!0.5!(reg.east)+(0.27,0)$) {C1};
+  \node[control] at (ia.north east) {C2};
+  \node[control] at (leg.north east) {C3};
+  \node[control] at (inv.north east) {C4};
+\end{tikzpicture}
+
+\vspace{4pt}
+{\footnotesize\color{gris}
+\textbf{\color{acento}C1} se anonimizan los datos personales antes de enviarlos al modelo.\quad
+\textbf{\color{acento}C2} cada dato cita su fuente o queda \enquote{sin verificar}.\\
+\textbf{\color{acento}C3} nada sale sin la firma de un abogado.\quad
+\textbf{\color{acento}C4} se registran y se revisan los errores y los reclamos.\par}
+\caption{Flujo propuesto para la ficha y sus cuatro puntos de control.
+Elaboración propia.}
+\label{fig:flujo}
+\end{figure}
+
+% === 2. Evaluación de riesgos ================================================
+\section{Evaluación de riesgos}
+
+Ordené los riesgos según lo que puede pasarle al inversionista y a Subaxa
+(figura~\ref{fig:riesgos}), siguiendo la lógica del marco del NIST para IA
+generativa \parencite{nist2024genai}.
+
+\begin{itemize}[leftmargin=1cm,itemsep=0.35em]
+\item[\textbf{R1}]\textbf{Un error legal en la ficha.} Un gravamen que la IA no vio,
+una base mal copiada o un dato inventado. Es el más grave porque el
+inversionista pone dinero y en un remate no hay vuelta atrás.
+\item[\textbf{R2}]\textbf{Que la ficha se lea como una opinión legal.} Un texto bien
+escrito genera confianza. Si el cliente decide solo con la ficha, la
+responsabilidad cae sobre Subaxa.
+\item[\textbf{R3}]\textbf{Datos personales.} Los edictos traen nombres y cédulas de
+demandados. Enviarlos a un proveedor de modelos o dejarlos en la ficha
+choca con la Ley 8968 \parencite{ley8968}.
+\item[\textbf{R4}]\textbf{Ficha desactualizada.} Un remate suspendido o un edicto
+corregido después de generar la ficha.
+\item[\textbf{R5}]\textbf{Calidad desigual por zona.} Donde hay menos datos para
+comparar, por ejemplo en zonas rurales, el análisis es más débil, y eso no
+siempre se nota.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.1cm,y=1.35cm,
+  riesgo/.style={circle,fill=white,draw=black!70,line width=0.7pt,
+    font=\scriptsize\bfseries,inner sep=1pt,minimum size=6.5mm}]
+  % Celdas de la matriz: color según probabilidad × impacto.
+  \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{
+    \pgfmathtruncatemacro{\s}{\x+\y}
+    \ifnum\s<2 \def\c{rBajo}\else\ifnum\s<3 \def\c{rMedio}\else\def\c{rAlto}\fi\fi
+    \fill[\c!22,draw=white,line width=1.5pt] (\x,\y) rectangle ++(1,1);}}
+  \foreach \t [count=\i from 0] in {Baja,Media,Alta}
+    \node[font=\footnotesize] at (\i+0.5,-0.25) {\t};
+  \foreach \t [count=\i from 0] in {Bajo,Medio,Alto}
+    \node[font=\footnotesize,anchor=east] at (-0.05,\i+0.5) {\t};
+  \node[font=\small\bfseries] at (1.5,-0.62) {Probabilidad};
+  \node[font=\small\bfseries,rotate=90] at (-0.62,1.5) {Impacto};
+  \node[riesgo] at (2.5,2.5) {R1};
+  \node[riesgo] at (1.5,2.5) {R2};
+  \node[riesgo] at (1.32,1.5) {R3};
+  \node[riesgo] at (1.68,1.5) {R4};
+  \node[riesgo] at (0.5,1.5) {R5};
+\end{tikzpicture}
+\caption{Matriz de riesgos. Es mi juicio cualitativo, no una medición.
+Elaboración propia.}
+\label{fig:riesgos}
+\end{figure}
+
+R1 y R2 se refuerzan: el error solo hace daño si alguien confía en él sin
+revisarlo. Por eso los controles más importantes apuntan a esos dos.
+
+% === 3. Evaluación de la IA responsable ======================================
+\section{Evaluación de la IA responsable}
+
+La figura~\ref{fig:dimensiones} resume las seis dimensiones. Me concentro en
+los extremos.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=0.62cm]
+  \foreach \d/\v/\c [count=\i from 0] in {
+      Supervisión humana/4.5/rBajo,
+      Equidad/4/rBajo,
+      Privacidad y confidencialidad/3/rMedio,
+      Transparencia/2.5/rMedio,
+      Rendición de cuentas/2/rAlto,
+      Seguridad y fiabilidad/1.5/rAlto}{
+    \node[anchor=east,font=\footnotesize] at (0,-\i) {\d};
+    \fill[black!6] (0.05,-\i-0.32) rectangle (5,-\i+0.32);
+    \fill[\c!70] (0.05,-\i-0.32) rectangle (\v,-\i+0.32);
+    \node[anchor=west,font=\scriptsize\bfseries] at (\v,-\i) {\v};}
+  \foreach \t in {1,...,5}
+    \node[font=\scriptsize,color=gris] at (\t,0.75) {\t};
+  \node[font=\scriptsize,color=rAlto,anchor=west] at (0.05,-6.05) {1 = más vulnerable};
+  \node[font=\scriptsize,color=rBajo,anchor=east] at (5,-6.05) {5 = más sólido};
+\end{tikzpicture}
+\caption{Las seis dimensiones de IA responsable en este caso. Es mi
+valoración, en una escala de 1 a 5. Elaboración propia.}
+\label{fig:dimensiones}
+\end{figure}
+
+\textbf{Lo más sólido: supervisión humana y equidad.} El caso nace con un
+humano en el centro: el equipo legal ya hace este análisis y sabe detectar
+un error. Además, la ficha no decide nada sobre personas: no aprueba créditos
+ni filtra clientes. El riesgo de equidad se limita a R5.
+
+\textbf{Lo más vulnerable: fiabilidad y rendición de cuentas.} Un modelo de
+lenguaje puede inventar un dato con la misma seguridad con la que copia uno
+real, y en un documento legal ese error vale dinero. Si nadie firma la ficha,
+nadie responde por ella. La transparencia queda en medio: el inversionista
+tiene que saber que hubo IA, qué revisó el abogado y de dónde sale cada
+dato.
+
+\textbf{Privacidad.} El riesgo es concreto, pero se controla con medidas
+técnicas: anonimizar antes de enviar y contratar sin uso de datos para
+entrenamiento.
+
+% === 4. Recomendaciones de gobernanza ========================================
+\section{Recomendaciones de gobernanza}
+
+Separo principios, políticas y mecanismos, como propone la norma ISO/IEC
+42001 \parencite{iso42001}. El principio ya lo escribí en la actividad 2.1:
+la IA acelera el trabajo, pero la responsabilidad no se delega. La política
+y los mecanismos son estos:
+
+\begin{table}[ht]
+\centering\small
+\caption{Controles vinculados a cada riesgo.}
+\label{tab:controles}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Control} & \textbf{Responsable} \\
+\midrule
+R1 & Cada dato cita el edicto o el asiento registral (C2). Lo que no tenga fuente queda \enquote{sin verificar}. El abogado revisa contra una lista fija. & Equipo legal \\
+R2 & La ficha dice que se hizo con IA, quién la revisó y que no sustituye la asesoría legal (C3). & Jefe legal \\
+R3 & Anonimizar nombres y cédulas antes del modelo (C1); contrato sin entrenamiento con nuestros datos. & CTO \\
+R4 & Volver a consultar el Boletín 24 horas antes del remate y avisar si algo cambió. & Equipo de inversión \\
+R5 & Indicar cuando hay pocos datos para comparar en la zona. & Equipo de datos \\
+Todos & Registro de errores y reclamos (C4) y revisión mensual de indicadores. & CTO y jefe legal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Lo que se prohíbe, se restringe o se supervisa de cerca.}
+  \label{tab:limites}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Prohibido} & \textbf{Restringido} & \textbf{Supervisado de cerca} \\
+    \midrule
+    Publicar una ficha sin firma.\par
+    Recomendar comprar o no comprar.\par
+    Prometer rendimientos.\par
+    Mostrar datos de los demandados.
+      & El valor estimado solo como rango y con los comparables usados.\par
+    Solo modelos y proveedores aprobados por el CTO.
+      & Errores críticos por cada 100 fichas.\par
+    Diferencias entre borrador y versión firmada.\par
+    Reclamos de clientes. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Los errores críticos son los que cambian la decisión de compra: un gravamen,
+la base, la ocupación o la fecha. Cuento los errores del borrador aunque el
+abogado los corrija, porque son la medida real de la fiabilidad del modelo.
+
+% === 5. Recomendación de decisión ============================================
+\section{Recomendación de decisión}
+
+Recomiendo \textbf{una prueba piloto con condiciones definidas}
+(figura~\ref{fig:piloto}). Seguir adelante sin más sería apresurado: no
+sabemos cuántos errores comete el modelo con nuestros documentos. No
+implementar sería desperdiciar algo que ya hacemos a mano y que el equipo
+legal puede supervisar bien.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.45cm,
+  fase/.style={draw,fill=#1,minimum height=0.95cm,
+    font=\footnotesize\bfseries,align=center}]
+  \node[fase=black!7,minimum width=2.4cm] at (0.5,0) {Fase 0\\Preparación};
+  \node[fase=blue!6,minimum width=4.85cm] at (2,0) {Fase 1\\Modo sombra};
+  \node[fase=orange!9,minimum width=7.3cm] at (4.5,0) {Fase 2\\Piloto con inversionistas};
+  \node[diamond,draw,fill=green!9,font=\scriptsize\bfseries,inner sep=1pt,
+    minimum size=1.15cm] at (6.25,0) {jul.};
+  \foreach \m [count=\i from 0] in {ene,feb,mar,abr,may,jun}
+    \node[font=\scriptsize,color=gris] at (\i+0.5,-0.85) {\m.~2027};
+  \node[font=\scriptsize,text width=2.3cm,align=center] at (0.5,-1.6)
+    {Política, contrato y anonimización};
+  \node[font=\scriptsize,text width=4.7cm,align=center] at (2,-1.6)
+    {La IA hace la ficha, el abogado hace la suya y se comparan. Nada se publica.};
+  \node[font=\scriptsize,text width=7.1cm,align=center] at (4.5,-1.6)
+    {Fichas firmadas para unos 20 inversionistas que aceptan participar.};
+  \node[font=\scriptsize\bfseries,color=rBajo] at (6.25,-0.85) {Decisión};
+\end{tikzpicture}
+\caption{Plan del piloto. Las fechas y el número de inversionistas son una
+propuesta mía. Elaboración propia.}
+\label{fig:piloto}
+\end{figure}
+
+\textbf{Condiciones para escalar en julio de 2027.} Cero errores críticos
+en las últimas 50 fichas firmadas; revisión promedio de 45 minutos o menos;
+ningún dato personal enviado al modelo; y todos los participantes saben que
+la ficha se hizo con IA. Si una no se cumple, se ajusta o se detiene.
+
+\textbf{Riesgos que acepto.} Errores menores de redacción que el abogado
+corrige; un ahorro menor que el estimado, porque la revisión es obligatoria;
+y depender de un proveedor externo de modelos.
+
+\textbf{Por qué esta decisión.} Subaxa es una empresa pequeña. Usa IA, pero
+no tiene un comité ni un proceso formal de gobernanza. Para ese nivel de
+madurez, el piloto es la forma de aprender sin poner en riesgo el dinero de
+nadie. La revisión humana no es un trámite: es el control que permite
+probar.
+
+\printbibliography[title={Referencias bibliográficas}]
+
+\end{document}
