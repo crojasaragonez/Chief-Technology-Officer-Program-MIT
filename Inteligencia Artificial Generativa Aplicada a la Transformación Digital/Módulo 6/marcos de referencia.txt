@@ -1,0 +1,15 @@
+Marco y guía de gestión de riesgos de IA del NIST
+https://www.nist.gov/itl/ai-risk-management-framework
+
+El OWASP AI Maturity Assessment (AIMA)
+https://owasp.org/projects/ai-maturity-assessment
+
+MITRE AI Maturity Model
+https://aimaturitymodel.mitre.org/
+
+Marcos de gestión de cambios
+
+Modelo de ocho pasos de Kotter
+https://www.kotterinc.com/methodology/8-steps/
+
+https://www.prosci.com/methodology/adkar
